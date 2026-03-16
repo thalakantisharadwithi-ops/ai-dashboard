@@ -1,11 +1,11 @@
-import { DollarSign, TrendingUp, Megaphone, Target } from 'lucide-react';
+import { DollarSign, BarChart3, Users, Star } from 'lucide-react';
 import './KpiCards.css';
 
 interface KpiData {
   totalRevenue: number;
-  averageRoi: number;
-  totalCampaigns: number;
-  conversionRate: number;
+  totalRoi: number;
+  totalConversions: number;
+  bestSegment: string;
 }
 
 const formatCurrency = (n: number) =>
@@ -16,30 +16,26 @@ export default function KpiCards({ data }: { data: KpiData }) {
     {
       label: 'Total Revenue',
       value: formatCurrency(data.totalRevenue),
-      change: '+12.5%',
       icon: <DollarSign size={24} />,
-      variant: 'revenue',
+      variant: 'berry', // --berry
     },
     {
-      label: 'Average ROI',
-      value: `${data.averageRoi}x`,
-      change: '+0.6x',
-      icon: <TrendingUp size={24} />,
-      variant: 'roi',
+      label: 'Total ROI',
+      value: `${data.totalRoi.toFixed(0)}x`,
+      icon: <BarChart3 size={24} />,
+      variant: 'naga', // --naga
     },
     {
-      label: 'Total Campaigns',
-      value: data.totalCampaigns.toString(),
-      change: '+18 this month',
-      icon: <Megaphone size={24} />,
-      variant: 'campaigns',
+      label: 'Conversions',
+      value: data.totalConversions.toLocaleString(),
+      icon: <Users size={24} />,
+      variant: 'ashen', // --ashen
     },
     {
-      label: 'Conversion Rate',
-      value: `${data.conversionRate}%`,
-      change: '+0.8%',
-      icon: <Target size={24} />,
-      variant: 'conversion',
+      label: 'Best Segment',
+      value: data.bestSegment,
+      icon: <Star size={24} />,
+      variant: 'vino', // --vino
     },
   ];
 
@@ -51,7 +47,6 @@ export default function KpiCards({ data }: { data: KpiData }) {
           <div className="kpi-info">
             <span className="kpi-label">{c.label}</span>
             <span className="kpi-value">{c.value}</span>
-            <span className="kpi-change">↑ {c.change}</span>
           </div>
         </div>
       ))}

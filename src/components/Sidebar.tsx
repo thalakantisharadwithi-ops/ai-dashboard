@@ -8,8 +8,6 @@ import {
   Zap,
   Filter,
   Upload,
-  Key,
-  Check,
 } from 'lucide-react';
 import { CHANNELS, CAMPAIGN_TYPES, LANGUAGES } from '../mockData';
 import './Sidebar.css';
@@ -46,15 +44,7 @@ const navItems = [
 export default function Sidebar({ onApplyFilters, onFileSelected, csvLoaded }: SidebarProps) {
   const [activeNav, setActiveNav] = useState('dashboard');
   const [draft, setDraft] = useState<Filters>({ ...emptyFilters });
-  const [apiKey, setApiKey] = useState(() => localStorage.getItem('AI_API_KEY') || '');
-  const [keySaved, setKeySaved] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
-
-  const handleSaveKey = () => {
-    localStorage.setItem('AI_API_KEY', apiKey.trim());
-    setKeySaved(true);
-    setTimeout(() => setKeySaved(false), 2000);
-  };
 
   const activeCount = [draft.channel, draft.campaignType, draft.language, draft.dateFrom, draft.dateTo].filter(Boolean).length;
 
@@ -206,28 +196,6 @@ export default function Sidebar({ onApplyFilters, onFileSelected, csvLoaded }: S
             Reset all filters
           </button>
         )}
-      </div>
-
-      {/* API Key Settings */}
-      <div className="sidebar-divider" />
-      <div className="sidebar-settings">
-        <span className="sidebar-section-label">
-          <Key size={12} style={{ marginRight: 4, verticalAlign: 'middle' }} />
-          Settings
-        </span>
-        <div className="api-key-card">
-          <label className="filter-label">Enter AI API Key</label>
-          <input
-            type="password"
-            className="api-key-input"
-            placeholder="gsk_..."
-            value={apiKey}
-            onChange={(e) => setApiKey(e.target.value)}
-          />
-          <button className="api-key-save-btn" onClick={handleSaveKey}>
-            {keySaved ? <Check size={14} /> : 'Save'}
-          </button>
-        </div>
       </div>
     </aside>
   );

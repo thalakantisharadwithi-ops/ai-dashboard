@@ -63,15 +63,7 @@ export default function ChatPanel({ data }: { data: Campaign[] | null }) {
     setMessages((prev) => [...prev, userMsg]);
     setIsLoading(true);
 
-    try {
-      const apiKey = localStorage.getItem('AI_API_KEY');
-      if (!apiKey) {
-        setMessages((prev) => [...prev, { role: 'bot', text: 'Please configure AI API Key in settings.' }]);
-        setIsLoading(false);
-        return;
-      }
-
-      let summaryObj: DatasetSummary = { status: 'No data' };
+    try {      let summaryObj: DatasetSummary = { status: 'No data' };
       if (data && data.length > 0) {
         const revByCh: Record<string, number> = {};
         const convBySeg: Record<string, number> = {};
@@ -97,8 +89,7 @@ export default function ChatPanel({ data }: { data: Campaign[] | null }) {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${apiKey}`
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify({ 
           question: q,

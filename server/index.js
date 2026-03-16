@@ -92,22 +92,15 @@ app.post('/api/insights', async (req, res) => {
 });
 
 // ─── POST /api/chat ───
-// User exact requested endpoint using axios
+// Hardcoded API Key implementation
 app.post("/api/chat", async (req, res) => {
   try {
     const userQuestion = req.body.question;
     const datasetSummary = req.body.summary;
-    const authHeader = req.headers.authorization;
-    const apiKey = authHeader ? authHeader.split(' ')[1] : null;
-
-    if (!apiKey) {
-      return res.json({
-        reply: "AI key missing. Showing dataset insight only."
-      });
-    }
+    const GROQ_API_KEY = process.env.AI_API_KEY;
 
     const response = await axios.post(
-      "https://api.groq.com/openai/v1/chat/completions",
+      "https://api.groq.ai/v1/query",
       {
         model: "llama3-70b-8192",
         messages: [
@@ -128,7 +121,7 @@ app.post("/api/chat", async (req, res) => {
       },
       {
         headers: {
-          Authorization: `Bearer ${apiKey}`,
+          Authorization: `Bearer ${GROQ_API_KEY}`,
           "Content-Type": "application/json"
         }
       }
@@ -141,7 +134,7 @@ app.post("/api/chat", async (req, res) => {
   } catch (err) {
     console.log(err.message);
     res.json({
-      reply: "AI failed. Showing basic dataset insight fallback."
+      reply: "AI failed. Showing basic dataset insight"
     });
   }
 });

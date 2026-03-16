@@ -37,7 +37,9 @@ export default function SegmentTable({ data }: { data: SegmentRow[] }) {
 
   // Show only first 6 rows, already sorted by count desc from App.tsx
   const topRows = rendered.slice(0, 6);
-  const maxCount = Math.max(...topRows.map((r) => r.count));
+  // Calculate total across all data to get accurate percentages
+  const totalCount = rendered.reduce((sum, r) => sum + r.count, 0);
+  const maxPct = Math.max(...topRows.map((r) => (r.count / totalCount) * 100));
 
   return (
     <div className="chart-card">
@@ -51,7 +53,7 @@ export default function SegmentTable({ data }: { data: SegmentRow[] }) {
             <tr>
               <th>Target Audience</th>
               <th>Customer Segment</th>
-              <th>Count</th>
+              <th>Percentage</th>
             </tr>
           </thead>
           <tbody>
@@ -64,10 +66,10 @@ export default function SegmentTable({ data }: { data: SegmentRow[] }) {
                     <div className="segment-bar-track">
                       <div
                         className="segment-bar-fill"
-                        style={{ width: `${(row.count / maxCount) * 100}%` }}
+                        style={{ width: `${((row.count / totalCount) * 100 / maxPct) * 100}%` }}
                       />
                     </div>
-                    <span className="segment-bar-value">{row.count}</span>
+                    <span className="segment-bar-value">{((row.count / totalCount) * 100).toFixed(1)}%</span>
                   </div>
                 </td>
               </tr>

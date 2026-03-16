@@ -14,7 +14,7 @@ const formatNum = (n: number) =>
       ? (n / 1_000).toFixed(1) + 'K'
       : n.toString();
 
-const TEAL_SHADES = ['#2dd4bf', '#14b8a6', '#0d9488', '#0f766e'];
+const BERRIES_SHADES = ['#ff006e', '#ff4d00', '#900c3f', '#3a0ca3'];
 
 export default function MarketingFunnel({ data }: { data: FunnelData }) {
   const stages = [
@@ -60,7 +60,7 @@ export default function MarketingFunnel({ data }: { data: FunnelData }) {
               >
                 <polygon
                   points={`${((200 - (topWidthPct / maxWidth) * 200) / 2)},0 ${200 - ((200 - (topWidthPct / maxWidth) * 200) / 2)},0 ${200 - ((200 - (bottomWidthPct / maxWidth) * 200) / 2)},60 ${((200 - (bottomWidthPct / maxWidth) * 200) / 2)},60`}
-                  fill={TEAL_SHADES[idx]}
+                  fill={BERRIES_SHADES[idx]}
                   rx="4"
                 />
               </svg>

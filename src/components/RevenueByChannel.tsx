@@ -14,7 +14,7 @@ interface ChannelData {
   revenue: number;
 }
 
-const COLORS = ['#14b8a6', '#2dd4bf', '#0d9488', '#5eead4', '#99f6e4', '#0f766e'];
+const COLORS = ['#ff006e', '#ff4d00', '#900c3f', '#3a0ca3', '#ff66a3', '#cc0058'];
 
 const formatRevenue = (v: number) =>
   '₹' + (v >= 1_000_000 ? (v / 1_000_000).toFixed(1) + 'M' : (v / 1000).toFixed(0) + 'K');
@@ -50,7 +50,7 @@ export default function RevenueByChannel({ data }: { data: ChannelData[] }) {
               fontSize: '13px',
             }}
             formatter={(value: number) => [formatRevenue(value), 'Revenue']}
-            cursor={{ fill: 'rgba(20, 184, 166, 0.08)' }}
+            cursor={{ fill: 'rgba(255, 0, 110, 0.08)' }}
           />
           <Bar dataKey="revenue" radius={[8, 8, 0, 0]} maxBarSize={48}>
             {data.map((_, idx) => (

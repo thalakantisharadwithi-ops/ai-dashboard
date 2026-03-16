@@ -25,8 +25,8 @@ export default function RoiVsDuration({ data }: { data: RoiPoint[] }) {
         <ComposedChart data={data} margin={{ top: 5, right: 20, left: 10, bottom: 5 }}>
           <defs>
             <linearGradient id="roiGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#14b8a6" stopOpacity={0.3} />
-              <stop offset="100%" stopColor="#14b8a6" stopOpacity={0} />
+              <stop offset="0%" stopColor="#ff006e" stopOpacity={0.3} />
+              <stop offset="100%" stopColor="#ff006e" stopOpacity={0} />
             </linearGradient>
           </defs>
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
@@ -61,10 +61,10 @@ export default function RoiVsDuration({ data }: { data: RoiPoint[] }) {
           <Line
             type="monotone"
             dataKey="roi"
-            stroke="#14b8a6"
+            stroke="#ff006e"
             strokeWidth={3}
-            dot={{ fill: '#14b8a6', strokeWidth: 2, stroke: '#121212', r: 5 }}
-            activeDot={{ r: 7, stroke: '#14b8a6', strokeWidth: 2, fill: '#121212' }}
+            dot={false}
+            activeDot={{ r: 6, stroke: '#ff006e', strokeWidth: 0, fill: '#ff006e' }}
           />
         </ComposedChart>
       </ResponsiveContainer>

@@ -147,12 +147,19 @@ export default function App() {
   /* ─── Derive KPIs ─── */
   const kpiData = useMemo(() => {
     const totalRevenue = filtered.reduce((s, c) => s + c.revenue, 0);
-    const avgRoi = filtered.length ? +(filtered.reduce((s, c) => s + c.roi, 0) / filtered.length).toFixed(1) : 0;
-    const totalCampaigns = filtered.length;
-    const totalClicks = filtered.reduce((s, c) => s + c.clicks, 0);
+    const totalRoi = filtered.length ? +(filtered.reduce((s, c) => s + c.roi, 0)) : 0;
     const totalConversions = filtered.reduce((s, c) => s + c.conversions, 0);
-    const conversionRate = totalClicks ? +((totalConversions / totalClicks) * 100).toFixed(1) : 0;
-    return { totalRevenue, averageRoi: avgRoi, totalCampaigns, conversionRate };
+    
+    // Find best segment (highest total revenue)
+    const segmentRevMap = new Map<string, number>();
+    filtered.forEach(c => segmentRevMap.set(c.segment, (segmentRevMap.get(c.segment) || 0) + c.revenue));
+    let bestSeg = 'None';
+    let maxRev = -1;
+    segmentRevMap.forEach((rev, seg) => {
+      if (rev > maxRev) { maxRev = rev; bestSeg = seg; }
+    });
+
+    return { totalRevenue, totalRoi, totalConversions, bestSegment: bestSeg };
   }, [filtered]);
 
   /* ─── Revenue by Channel ─── */
@@ -249,14 +256,16 @@ export default function App() {
         {/* Dashboard sections */}
         <motion.div variants={stagger} initial="hidden" animate="show" key={JSON.stringify(filters) + (csvLoaded ? 'csv' : 'mock')}>
           <motion.div variants={fadeUp}>
-            <KpiCards data={kpiData} />
+            <KpiCards data={kpiData as any} />
           </motion.div>
 
+          {/* Row 1: Bar & Line */}
           <motion.div className="chart-grid" variants={fadeUp} style={{ marginTop: '1.5rem' }}>
             <RevenueByChannel data={revenueByChannel} />
             <RoiVsDuration data={roiVsDuration} />
           </motion.div>
 
+          {/* Row 2: Funnel & Segment Analysis */}
           <motion.div className="chart-grid" variants={fadeUp} style={{ marginTop: '1.5rem' }}>
             <MarketingFunnel data={funnelData} />
             <SegmentTable data={segmentData} />
